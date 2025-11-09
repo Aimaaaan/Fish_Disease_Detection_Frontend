@@ -1,8 +1,17 @@
 "use client";
 import { useState } from "react";
 export default function UploadPage() {
+  type ResultType = {
+  prediction?: string;
+  confidence?: string;
+  error?: string;
+  } | null;
+
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [result, setResult] = useState<ResultType>(null);
+  const [loading, setLoading] = useState(false);
+
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -12,17 +21,50 @@ export default function UploadPage() {
     }
   };
 
-  const handleUpload = () => {
-    if (!image) {
-      alert("Please upload an image first!");
-      return;
+  const handleUpload = async () => {
+  if (!image) {
+    alert("Please upload an image first!");
+    return;
+  }
+
+  setLoading(true);
+  setResult(null); // clear previous result
+
+  const formData = new FormData();
+  formData.append("file", image);
+
+  try {
+    const res = await fetch("http://127.0.0.1:8000/predict", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+    console.log(data);
+
+    if (data.error) {
+      setResult({ error: data.error });
+    } else {
+      setResult({
+        prediction: data.prediction,
+        confidence: (data.confidence * 100).toFixed(2),
+      });
     }
-    alert(`Uploaded: ${image.name}`);
+  } catch (err) {
+    console.error(err);
+    setResult({ error: "Something went wrong..." });
+  }
+
+  setLoading(false);
   };
+
+
 
   const removeImage = () => {
     setImage(null);
     setPreview(null);
+    setResult(null);
+    setLoading(false);
   };
 
   return (
@@ -105,7 +147,30 @@ export default function UploadPage() {
               </>
             )}
           </div>
-        </div>
+
+          {result && (
+            <div className="mt-8 p-6 bg-white/10 border border-white/20 rounded-xl backdrop-blur-md shadow-lg animate-fade-in">
+            {result.error ? (
+              <p className="text-red-400 text-lg font-semibold">{result.error}</p>
+                ) : (
+              <>
+              <h2 className="text-2xl font-bold text-green-400">
+              🐟 Disease Prediction Result
+              </h2>
+            <p className="text-lg mt-2">
+              <span className="font-semibold text-white">Disease:</span>{" "}
+              <span className="text-blue-300">{result.prediction}</span>
+            </p>
+            <p className="text-lg">
+            <span className="font-semibold text-white">Confidence:</span>{" "}
+            <span className="text-yellow-300">{result.confidence}%</span>
+            </p>
+            </>
+          )}
+          </div>
+        )}
+
+      </div>
 <div className="mt-12">
           <div className="backdrop-blur rounded-2xl p-6 shadow-xl animate-fade-in hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]">
             <h2 className="text-2xl font-orbitron mb-4 text-left text-white">
