@@ -68,7 +68,18 @@ export default function UploadPage() {
   };
 
   return (
-    <main className="relative min-h-screen flex flex-col items-center justify-center text-white font-inter overflow-hidden">
+   <main className="relative min-h-screen flex flex-col items-center text-white font-inter overflow-auto py-20 px-4">
+
+  {/* Background */}
+  <div
+    className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+    style={{ backgroundImage: "url('/fish-bg.jpg')" }}
+  />
+  <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" />
+
+  {/* Content wrapper */}
+  <div className="relative z-10 w-full max-w-3xl mx-auto text-center space-y-12">
+
 
       {/* Background */}
       <div
@@ -82,9 +93,12 @@ export default function UploadPage() {
         <h1 className="text-5xl md:text-6xl font-orbitron mb-5 drop-shadow-lg">
           AI-Powered Fish Disease Detection
         </h1>
-        <p className="text-gray-300 mb-8 text-lg">
-          Upload an image of your fish and let AI analyze its health.
-        </p>
+<section className="w-full text-center my-12">
+  <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+    Let us analyze and detect possible diseases using our AI-powered model.  
+    Simply upload a clear photo and get results in seconds.
+  </p>
+</section>
 
         {/* Upload Card */}
         <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8 shadow-2xl transition-transform duration-300 hover:scale-[1.02]">
@@ -184,6 +198,7 @@ export default function UploadPage() {
             </ul>
           </div>
         </div>
+      </div>
       </div>
     </main>
   );

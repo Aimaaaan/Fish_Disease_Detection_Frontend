@@ -1,12 +1,16 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
-import React from "react";
+import { SessionProvider } from "next-auth/react";
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  console.log("PROVIDERS LOADED ✔");   // 👈 ADD THIS
+
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-      {children}
-    </ThemeProvider>
+    <SessionProvider>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        {children}
+      </ThemeProvider>
+    </SessionProvider>
   );
 }

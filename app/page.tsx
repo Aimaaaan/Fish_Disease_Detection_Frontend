@@ -39,7 +39,7 @@ export default function Home() {
         </section>
 
         {/* How It Works */}
-        <section className="py-20 w-[90%] md:w-[100%] mx-auto text-center bg-white/5 backdrop-blur-md border border-white/10 shadow-xl rounded-2xl">
+        <section className="py-10 w-[80%] md:w-[100%] mx-auto text-center bg-white/5 backdrop-blur-md border border-white/10 shadow-xl rounded-2xl">
           <h2 className="text-4xl font-orbitron mb-10">How It Works</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto px-6">
           <div className="p-6 shadow-lg rounded-2xl">
