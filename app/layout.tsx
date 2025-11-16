@@ -1,9 +1,9 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Providers } from "./providers";
-import Navbar from "./components/navbar";
+import BackgroundWrapper from "./components/BackgroundWrapper";
+import NavWrapper from "./components/NavWrapper";
 
-// ✅ Import Orbitron
 import "@fontsource/orbitron/400.css";
 import "@fontsource/orbitron/700.css";
 
@@ -19,10 +19,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="font-orbitron bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+      <body className="font-orbitron text-gray-100 transition-colors duration-300">
         <Providers>
-          <Navbar />
-          <main>{children}</main>
+          <BackgroundWrapper background="mesh">
+            <NavWrapper />
+            <main>{children}</main>
+          </BackgroundWrapper>
         </Providers>
       </body>
     </html>
